@@ -100,20 +100,56 @@ export default function AIAgentsForBusinessPage() {
               }}
             />
           </div>
-          <div className="max-w-4xl mx-auto relative z-10">
-            <Link href="/applied-ai" className="text-sm font-sans text-coral-accessible hover:text-coral-dark transition-colors mb-4 inline-block">
-              &larr; All applied AI
-            </Link>
-            <h1 className="text-5xl lg:text-6xl font-serif leading-[1.1] text-slate mb-6 animate-fade-in-up">
-              AI agents are coming to your operations. The question is where to draw the line.
-            </h1>
-            <div className="max-w-2xl flex items-stretch animate-fade-in-up stagger-1">
-              <div className="bg-[#9ab8cb] rounded-full my-[5px]" style={{ width: '3px', minWidth: '3px' }}></div>
-              <p className="text-xl leading-[1.6] text-coral-accessible pl-6">
-                79% of companies now use agentic AI. Fewer than one in 20 capture real value. The difference is governance.
-              </p>
+          <div className="max-w-6xl mx-auto relative z-10 grid lg:grid-cols-[1.1fr_1fr] gap-12 items-center">
+            <div>
+              <Link href="/applied-ai" className="text-sm font-sans text-coral-accessible hover:text-coral-dark transition-colors mb-4 inline-block">
+                &larr; All applied AI
+              </Link>
+              <h1 className="text-5xl lg:text-6xl font-serif leading-[1.1] text-slate mb-6 animate-fade-in-up">
+                AI agent examples: what they are, and two at work today
+              </h1>
+              <div className="max-w-2xl flex items-stretch animate-fade-in-up stagger-1">
+                <div className="bg-[#9ab8cb] rounded-full my-[5px]" style={{ width: '3px', minWidth: '3px' }}></div>
+                <p className="text-xl leading-[1.6] text-slate pl-6">
+                  An AI agent does a defined piece of work: it gathers what it needs, works through it
+                  against rules you set, and hands the result to a person to approve. Below are two we
+                  built with our clients, named, with the results they signed off.
+                </p>
+              </div>
+              <ArticleByline published="2026-02-12" />
             </div>
-            <ArticleByline published="2026-02-12" />
+
+            {/* Run log: one Emsere board intelligence cycle (figures from the signed case study) */}
+            <figure className="animate-fade-in-up stagger-2" aria-label="Example run log from Emsere's board intelligence agent">
+              <div className="rounded-2xl bg-slate shadow-xl overflow-hidden font-mono text-sm">
+                <div className="flex items-center justify-between px-5 py-3 border-b border-white/10">
+                  <span className="text-white/90">Board intelligence cycle</span>
+                  <span className="text-white/50 text-xs">Emsere</span>
+                </div>
+                <ol className="px-5 py-4 space-y-3">
+                  {[
+                    { step: 'Signals gathered from nine external sources', figure: '700+ this week' },
+                    { step: 'Signals scored for relevance', figure: '' },
+                    { step: 'Live CRM data pulled', figure: '10,500+ deals' },
+                    { step: 'Board deck and analysis dossier drafted', figure: '21 slides' },
+                  ].map((row) => (
+                    <li key={row.step} className="flex gap-3 items-baseline">
+                      <span className="text-[#7fc8a9]" aria-hidden="true">&#10003;</span>
+                      <span className="text-white/85 flex-1">{row.step}</span>
+                      {row.figure && <span className="text-white/50 whitespace-nowrap">{row.figure}</span>}
+                    </li>
+                  ))}
+                  <li className="flex gap-3 items-center pt-3 border-t border-white/10">
+                    <span className="text-coral" aria-hidden="true">&#9679;</span>
+                    <span className="text-white flex-1">Waiting for the commercial team</span>
+                    <span className="rounded-md bg-coral text-slate px-3 py-1 font-sans font-medium">Approve</span>
+                  </li>
+                </ol>
+              </div>
+              <figcaption className="text-sm text-slate/70 mt-3">
+                One cycle of Emsere&rsquo;s board intelligence agent. Nothing reaches the board until a person approves it.
+              </figcaption>
+            </figure>
           </div>
         </section>
 
