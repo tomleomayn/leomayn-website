@@ -106,15 +106,20 @@ export default function AIAgentsForBusinessPage() {
                 &larr; All applied AI
               </Link>
               <h1 className="text-5xl lg:text-6xl font-serif leading-[1.1] text-slate mb-6 animate-fade-in-up">
-                AI agent examples: what they are, and two at work today
+                AI agent examples from two of our clients
               </h1>
               <div className="max-w-2xl flex items-stretch animate-fade-in-up stagger-1">
                 <div className="bg-[#9ab8cb] rounded-full my-[5px]" style={{ width: '3px', minWidth: '3px' }}></div>
-                <p className="text-xl leading-[1.6] text-slate pl-6">
-                  An AI agent does a defined piece of work: it gathers what it needs, works through it
-                  against rules you set, and hands the result to a person to approve. Below are two we
-                  built with our clients, named, with the results they signed off.
-                </p>
+                <div className="text-xl leading-[1.6] text-slate pl-6 space-y-4">
+                  <p>
+                    Emsere&rsquo;s board pack used to take several hours to prepare each cycle. Their agent
+                    now has it ready for the commercial team to review in under 30 minutes.
+                  </p>
+                  <p>
+                    This page shows what an AI agent is, then two we built with clients: what each one
+                    reads, what it checks and where a person signs off.
+                  </p>
+                </div>
               </div>
               <ArticleByline published="2026-02-12" />
             </div>
@@ -147,7 +152,7 @@ export default function AIAgentsForBusinessPage() {
                 </ol>
               </div>
               <figcaption className="text-sm text-slate/70 mt-3">
-                One cycle of Emsere&rsquo;s board intelligence agent. Nothing reaches the board until a person approves it.
+                One cycle of Emsere&rsquo;s board intelligence agent. The board sees nothing until the commercial team approves it.
               </figcaption>
             </figure>
           </div>
