@@ -370,9 +370,12 @@ async function callAnthropicWithRetry(
   attempt = 1
 ): Promise<GeneratedReport> {
   const response = await anthropic.messages.create({
-    model: 'claude-sonnet-4-5-20250929',
-    max_tokens: 4000,
-    temperature: 0.3,
+    // Sonnet 4.5 was retired on 30 Nov 2026. Sonnet 5.5 rejects a non-default
+    // temperature, and thinking (on by default) counts against max_tokens,
+    // so the budget is raised to leave room for the report JSON.
+    model: 'claude-sonnet-5-5',
+    max_tokens: 16000,
+    output_config: { effort: 'medium' },
     system: systemPrompt,
     messages: [{ role: 'user', content: userPrompt }],
   })
