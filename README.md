@@ -1,6 +1,6 @@
 # Leomayn Website
 
-Next.js website for Leomayn Solutions Ltd - AI operations and automation consultancy.
+Next.js website for Leomayn Limited - AI operations and automation consultancy.
 
 ## Tech Stack
 

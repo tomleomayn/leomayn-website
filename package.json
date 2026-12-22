@@ -1,7 +1,7 @@
 {
   "name": "leomayn-website",
   "version": "1.0.0",
-  "description": "Next.js website for Leomayn Solutions Ltd - AI operations and automation consultancy.",
+  "description": "Next.js website for Leomayn Limited - AI operations and automation consultancy.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
