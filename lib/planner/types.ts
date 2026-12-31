@@ -18,6 +18,12 @@ export const qualificationSchema = z.object({
   }),
 })
 
+/** A signup on the waitlist page: an address and nothing else. */
+export const waitlistSchema = z.object({
+  waitlist: z.literal(true),
+  email: z.string().email('Please enter a valid email address'),
+})
+
 export const diagnosticSchema = z.object({
   firmType: z.string().min(1, 'Please select your firm type'),
   teamSize: z.string().min(1, 'Please select your team size'),

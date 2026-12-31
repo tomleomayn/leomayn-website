@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { qualificationSchema } from '@/lib/planner/types'
+import { qualificationSchema, waitlistSchema } from '@/lib/planner/types'
 import { upsertAttioPerson } from '@/lib/attio'
 import { insertPlannerLead } from '@/lib/supabase'
 
@@ -33,6 +33,25 @@ export async function POST(request: Request) {
     }
 
     const body = await request.json()
+
+    // Waitlist signup: we know only the address. Attio is left out, because it would put this row's name over the
+    // person's real one. The planner_leads row is all we keep, so the visitor must hear when it was not stored.
+    const waitlist = waitlistSchema.safeParse(body)
+    if (waitlist.success) {
+      const stored = await insertPlannerLead({
+        email: waitlist.data.email,
+        name: 'Waitlist signup',
+        company: '',
+        role: 'unknown',
+        turnover: 'under-1m',
+        qualified: false,
+        source: 'waitlist',
+      })
+      return stored
+        ? NextResponse.json({ qualified: false }, { status: 200 })
+        : NextResponse.json({ error: 'Not stored' }, { status: 500 })
+    }
+
     const result = qualificationSchema.safeParse(body)
 
     if (!result.success) {

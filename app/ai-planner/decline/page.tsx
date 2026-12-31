@@ -8,30 +8,25 @@ import Footer from '@/components/Footer'
 export default function DeclinePage() {
   const [email, setEmail] = useState('')
   const [submitted, setSubmitted] = useState(false)
+  const [failed, setFailed] = useState(false)
 
   const handleWaitlist = async (e: React.FormEvent) => {
     e.preventDefault()
     if (!email) return
+    setFailed(false)
 
-    // Fire-and-forget waitlist signup via qualify API
+    // Waitlist signup via qualify API: thanks only when it was stored
     try {
-      await fetch('/api/planner/qualify', {
+      const response = await fetch('/api/planner/qualify', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: 'Waitlist signup',
-          email,
-          company: '',
-          role: 'unknown',
-          turnover: 'under-1m',
-          consentGiven: true,
-        }),
+        body: JSON.stringify({ waitlist: true, email }),
       })
+      if (response.ok) setSubmitted(true)
+      else setFailed(true)
     } catch {
-      // Best effort
+      setFailed(true)
     }
-
-    setSubmitted(true)
   }
 
   return (
@@ -77,6 +72,11 @@ export default function DeclinePage() {
                     Join waitlist
                   </button>
                 </div>
+                {failed && (
+                  <div className="mt-4 bg-red-50 border border-red-200 rounded-md p-4 text-red-800 text-sm">
+                    We could not add you to the list. Please try again or email us directly.
+                  </div>
+                )}
               </form>
             )}
 
