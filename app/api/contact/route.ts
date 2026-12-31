@@ -59,15 +59,20 @@ export async function POST(request: Request) {
     const safeCompany = escapeHtml(company || '')
     const safeMessage = escapeHtml(message)
 
-    // Send email via Resend
-    if (process.env.RESEND_API_KEY) {
-      const resend = new Resend(process.env.RESEND_API_KEY)
-      await resend.emails.send({
-        from: 'Leomayn Website <website@leomayn.com>',
-        to: 'website@leomayn.com',
-        replyTo: email,
-        subject: `New contact form submission from ${safeName}`,
-        html: `
+    // Send email via Resend. The library may give back an error or throw: neither counts as sent.
+    // Only the kind of error is logged: its text can hold the visitor's address.
+    let refusal: string | null = null
+    if (!process.env.RESEND_API_KEY) {
+      refusal = 'RESEND_API_KEY not set'
+    } else {
+      try {
+        const resend = new Resend(process.env.RESEND_API_KEY)
+        const { error } = await resend.emails.send({
+          from: 'Leomayn Website <website@leomayn.com>',
+          to: 'website@leomayn.com',
+          replyTo: email,
+          subject: `New contact form submission from ${safeName}`,
+          html: `
           <h2>New Contact Form Submission</h2>
           <p><strong>Name:</strong> ${safeName}</p>
           <p><strong>Email:</strong> ${safeEmail}</p>
@@ -75,24 +80,32 @@ export async function POST(request: Request) {
           <p><strong>Message:</strong></p>
           <p>${safeMessage.replace(/\n/g, '<br>')}</p>
         `,
-      })
-    }
-
-    // Attio person upsert — fire-and-forget
-    if (process.env.ATTIO_API_KEY) {
-      try {
-        const { upsertAttioPerson } = await import('@/lib/attio')
-        await upsertAttioPerson({
-          email,
-          name,
-          company: company || undefined,
-          description: `Source: Website Contact Form\nMessage: ${message}`,
         })
-      } catch (attioError) {
-        console.error('Attio integration error:', attioError)
+        if (error) refusal = `${error.name} ${'statusCode' in error ? error.statusCode : ''}`.trim()
+      } catch (mailError) {
+        refusal = mailError instanceof Error ? mailError.name : 'unknown error'
       }
     }
+    if (refusal) console.error('Contact form: mail not accepted:', refusal)
 
+    // Attio person upsert, also when the mail was refused: the message is then at least there
+    let inAttio = false
+    try {
+      const { upsertAttioPerson } = await import('@/lib/attio')
+      inAttio = (await upsertAttioPerson({
+        email,
+        name,
+        company: company || undefined,
+        description: `Source: Website Contact Form\nMessage: ${message}`,
+      })).success
+    } catch (attioError) {
+      console.error('Attio integration error:', attioError instanceof Error ? attioError.name : 'unknown error')
+    }
+    if (!inAttio) console.error('Contact form: Attio did not store the message')
+
+    if (refusal) {
+      return NextResponse.json({ error: 'Failed to send message' }, { status: 500 })
+    }
     return NextResponse.json({ success: true }, { status: 200 })
   } catch (error) {
     console.error('Contact form error:', error)
