@@ -3,6 +3,7 @@
  * Validates a UUID token against Supabase, logs access, returns HTML.
  * URL: /d/{token}
  */
+import { withoutCompleteComments } from '@/lib/shown-html'
 
 const SUPABASE_URL = process.env.SUPABASE_URL?.trim()
 const SUPABASE_SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim()
@@ -109,7 +110,7 @@ export async function GET(
     body: JSON.stringify({ token_id: row.id, user_agent: userAgent, ip_address: ip }),
   }).catch(() => {})
 
-  return new Response(htmlContent, {
+  return new Response(withoutCompleteComments(htmlContent), {
     status: 200,
     headers: { 'Content-Type': 'text/html; charset=utf-8', ...SECURITY_HEADERS },
   })
