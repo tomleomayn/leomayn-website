@@ -4,14 +4,11 @@
  * Runs server-side in the Next.js API route.
  */
 
-const SCRAPE_TIMEOUT_MS = 5_000
+import { readPublicPage, Refused } from './guarded-page'
 
+/** Always https, also when the visitor typed http:// or nothing. */
 function normaliseUrl(url: string): string {
-  let normalised = url.trim()
-  if (!/^https?:\/\//i.test(normalised)) {
-    normalised = `https://${normalised}`
-  }
-  return normalised
+  return `https://${url.trim().replace(/^https?:\/\//i, '')}`
 }
 
 function extractTitle(html: string): string {
@@ -50,22 +47,9 @@ function extractLeadingText(html: string): string {
 
 async function fetchPage(url: string): Promise<string | null> {
   try {
-    const controller = new AbortController()
-    const timeout = setTimeout(() => controller.abort(), SCRAPE_TIMEOUT_MS)
-
-    const response = await fetch(url, {
-      signal: controller.signal,
-      headers: {
-        'User-Agent': 'Leomayn-Report-Bot/1.0',
-        Accept: 'text/html',
-      },
-    })
-
-    clearTimeout(timeout)
-
-    if (!response.ok) return null
-    return await response.text()
-  } catch {
+    return await readPublicPage(url)
+  } catch (error) {
+    if (error instanceof Refused) console.warn('Company website not read:', error.message)
     return null
   }
 }
