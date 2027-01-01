@@ -50,11 +50,11 @@ export function Slider({
         />
         <div className="flex justify-between mt-2">
           <div className="text-left">
-            {touched && <span className="block text-lg font-semibold text-coral-text">{value}%</span>}
+            {touched && <span className="block text-lg font-semibold text-coral-text">{100 - value}%</span>}
             <span className="text-xs text-slate/60">{leftAnchor}</span>
           </div>
           <div className="text-right">
-            {touched && <span className="block text-lg font-semibold text-coral-text">{100 - value}%</span>}
+            {touched && <span className="block text-lg font-semibold text-coral-text">{value}%</span>}
             <span className="text-xs text-slate/60">{rightAnchor}</span>
           </div>
         </div>
