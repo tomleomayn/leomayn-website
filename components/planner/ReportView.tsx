@@ -83,7 +83,7 @@ export default function ReportView() {
 
   const handlePdfDownload = () => {
     if (typeof window !== 'undefined' && window.dataLayer) {
-      window.dataLayer.push({ event: 'planner_pdf_download', report_id: reportId })
+      window.dataLayer.push({ event: 'planner_pdf_download' })
     }
     window.open(`/api/planner/pdf/${reportId}`, '_blank')
   }
@@ -98,7 +98,7 @@ export default function ReportView() {
   const reportTrackedRef = useRef(false)
   useEffect(() => {
     if (!reportTrackedRef.current && window.dataLayer) {
-      window.dataLayer.push({ event: 'planner_report_generated', report_id: reportId })
+      window.dataLayer.push({ event: 'planner_report_generated' })
       reportTrackedRef.current = true
     }
   }, [reportId])
