@@ -237,7 +237,7 @@ export default function ContactPage() {
                     <p className="text-slate">We will get back to you within one business day.</p>
                   </div>
                 ) : (
-                  <form onSubmit={handleSubmit} className="space-y-6">
+                  <form method="post" onSubmit={handleSubmit} className="space-y-6">
                     <div>
                       <label htmlFor="name" className="block text-sm font-sans font-semibold text-slate mb-2">
                         Name *

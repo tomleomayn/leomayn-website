@@ -134,7 +134,7 @@ export default function ReportingGuidePage() {
                     <p className="text-sm text-slate/70 mb-6">
                       PDF delivered instantly. Yours in thirty seconds.
                     </p>
-                    <form onSubmit={handleSubmit} className="space-y-4">
+                    <form method="post" onSubmit={handleSubmit} className="space-y-4">
                       <div>
                         <label htmlFor="name" className="block text-sm font-sans font-semibold text-slate mb-1.5">
                           Name
